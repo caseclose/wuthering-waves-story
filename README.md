@@ -158,7 +158,7 @@
 
 - 发现剧情错漏、版本遗漏，欢迎提 Issue 或 PR。
 - 新版本上线后会同步更新版本年表与对应篇章。
-- **网页版构建**：推送 `main` 后由 GitHub Actions 自动执行 `scripts/prepare_docs.py`（由本 README 生成站点首页）→ `mkdocs build` → 发布到 GitHub Pages。本地预览：`pip install mkdocs-material mkdocs-minify-plugin jieba`，然后 `mkdocs serve`。
+- **网页版构建**：推送 `main` 后由 GitHub Actions 自动执行 `scripts/prepare_docs.py`（由本 README 生成站点首页）→ `mkdocs build` → 发布到 GitHub Pages。本地预览：`pip install -r requirements.txt`，然后 `mkdocs serve`。
 
 <p align="center">
   <em>潮声循环往复，文明再度启程。</em><br>
