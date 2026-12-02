@@ -1,0 +1,482 @@
+/* ===== 鸣潮剧情全书 · 自定义样式 ===== */
+/* 目标：PC 宽屏阅读舒适、平板适中、手机单手可读 */
+
+/* ---------- 配色 ---------- */
+:root {
+  --md-primary-fg-color: #a86f1f;
+  --md-primary-fg-color--light: #c9903f;
+  --md-primary-fg-color--dark: #7f5314;
+  --md-accent-fg-color: #2f6f9f;
+  --md-accent-fg-color--transparent: rgba(47, 111, 159, 0.1);
+  --book-gold: #c9903f;
+  --book-blue: #2f6f9f;
+  --book-quote-bg: rgba(201, 144, 63, 0.08);
+  --book-quote-border: rgba(201, 144, 63, 0.55);
+  --book-code-bg: rgba(127, 83, 20, 0.06);
+  --book-hr: rgba(0, 0, 0, 0.1);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #e9b96d;
+  --md-primary-fg-color--light: #f0c98a;
+  --md-primary-fg-color--dark: #c9954a;
+  --md-accent-fg-color: #5aa7d8;
+  --md-accent-fg-color--transparent: rgba(90, 167, 216, 0.12);
+  --book-gold: #e9b96d;
+  --book-blue: #5aa7d8;
+  --book-quote-bg: rgba(233, 185, 109, 0.08);
+  --book-quote-border: rgba(233, 185, 109, 0.5);
+  --book-code-bg: rgba(233, 185, 109, 0.08);
+  --book-hr: rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- 字体与排版 ---------- */
+body,
+.md-typeset {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.md-typeset {
+  font-size: clamp(0.72rem, 0.66rem + 0.2vw, 0.82rem);
+  line-height: 1.9;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+  line-height: 1.3;
+  margin: 0 0 1.2em;
+  padding-bottom: 0.5em;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, var(--book-gold), var(--book-blue) 60%, transparent) 1;
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  margin: 2.4em 0 0.9em;
+  padding-left: 0.6em;
+  border-left: 4px solid var(--book-gold);
+  line-height: 1.4;
+}
+
+.md-typeset h3 {
+  font-weight: 600;
+  margin: 1.8em 0 0.7em;
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset p,
+.md-typeset ul,
+.md-typeset ol {
+  text-align: justify;
+}
+
+/* 中英文之间自动加空格的效果由内容保证，这里只调整字距 */
+.md-typeset p {
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 引用块：书中「原文」样式 ---------- */
+.md-typeset blockquote {
+  position: relative;
+  margin: 1.4em 0;
+  padding: 0.9em 1.1em 0.9em 1.4em;
+  background: var(--book-quote-bg);
+  border-left: 3px solid var(--book-quote-border);
+  border-radius: 0 8px 8px 0;
+  color: var(--md-typeset-color);
+  font-style: normal;
+}
+
+.md-typeset blockquote::before {
+  content: "「";
+  position: absolute;
+  left: 0.35em;
+  top: 0.15em;
+  font-size: 1.6em;
+  color: var(--book-gold);
+  opacity: 0.55;
+  font-family: "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+.md-typeset blockquote > p {
+  margin: 0;
+}
+
+/* ---------- 行内代码与键值 ---------- */
+.md-typeset code {
+  background: var(--book-code-bg);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+
+/* ---------- 表格：手机可横向滚动，表头吸顶 ---------- */
+.md-typeset__table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.2em 0;
+  border-radius: 8px;
+}
+
+.md-typeset table {
+  display: table;
+  width: 100%;
+  font-size: 0.92em;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--book-hr);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.md-typeset table th {
+  background: var(--book-quote-bg);
+  font-weight: 700;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--book-quote-border);
+}
+
+.md-typeset table th,
+.md-typeset table td {
+  padding: 0.65em 0.85em;
+  vertical-align: top;
+}
+
+.md-typeset table tr:nth-child(2n) td {
+  background: rgba(127, 83, 20, 0.035);
+}
+
+[data-md-color-scheme="slate"] .md-typeset table tr:nth-child(2n) td {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.md-typeset table td:first-child,
+.md-typeset table th:first-child {
+  white-space: nowrap;
+}
+
+/* ---------- 分隔线 ---------- */
+.md-typeset hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--book-hr), transparent);
+  margin: 2.5em 0;
+}
+
+/* ---------- 首页英雄区 ---------- */
+.book-hero {
+  position: relative;
+  margin: 0 0 2rem;
+  padding: 3rem 2rem 2.4rem;
+  border-radius: 18px;
+  background:
+    radial-gradient(1200px 400px at 10% -10%, rgba(201, 144, 63, 0.28), transparent 60%),
+    radial-gradient(900px 360px at 90% 10%, rgba(47, 111, 159, 0.3), transparent 60%),
+    linear-gradient(160deg, #0f1620 0%, #16212f 55%, #0f1620 100%);
+  color: #f3ede2;
+  overflow: hidden;
+}
+
+.book-hero h1 {
+  border: 0;
+  margin: 0 0 0.5em;
+  padding: 0;
+  font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem);
+  color: #fff;
+  line-height: 1.25;
+}
+
+.book-hero h1 span {
+  background: linear-gradient(90deg, #e9b96d, #f6dca8 50%, #8fc3ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.book-hero p {
+  margin: 0.6em 0;
+  font-size: clamp(0.85rem, 0.75rem + 0.35vw, 1.05rem);
+  color: rgba(243, 237, 226, 0.82);
+  text-align: left;
+}
+
+.book-hero .badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.2em 0 0;
+}
+
+.book-hero .badges .badge {
+  display: inline-block;
+  padding: 0.25em 0.7em;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.book-hero .badges .badge.green  { background: #2ea44f; }
+.book-hero .badges .badge.blue   { background: #2f6f9f; }
+.book-hero .badges .badge.orange { background: #c8701a; }
+.book-hero .badges .badge.red    { background: #b3261e; }
+
+.book-hero .hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.4em;
+}
+
+.book-hero .hero-cta a {
+  display: inline-block;
+  padding: 0.55em 1.1em;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.book-hero .hero-cta a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.book-hero .hero-cta a.primary {
+  background: linear-gradient(90deg, #e9b96d, #d69a3a);
+  color: #1c1408;
+}
+
+.book-hero .hero-cta a.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f3ede2;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* 首页统计卡片 */
+.book-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+  margin: 1.6rem 0 2rem;
+}
+
+.book-stats a {
+  display: block;
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  border: 1px solid var(--book-hr);
+  background: var(--book-quote-bg);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.book-stats a:hover {
+  transform: translateY(-2px);
+  border-color: var(--book-gold);
+}
+
+.book-stats strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  color: var(--book-gold);
+  white-space: nowrap;
+}
+
+.book-stats span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.book-stats span {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+/* ---------- 阅读信息条 ---------- */
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: -0.4rem 0 1.6rem;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.book-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.book-meta svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+/* ---------- 上一篇/下一篇 ---------- */
+.md-footer__inner {
+  font-size: 0.72rem;
+}
+
+/* ---------- 桌面：正文在内容列内居中，阅读宽度适中 ---------- */
+@media (min-width: 1024px) {
+  .md-content__inner {
+    max-width: 58rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ---------- 宽屏：放宽正文 ---------- */
+@media (min-width: 1600px) {
+  .md-content__inner {
+    max-width: 62rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .md-typeset {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---------- 平板 ---------- */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .md-typeset {
+    font-size: 0.78rem;
+  }
+  .md-typeset__table {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+  }
+}
+
+/* ---------- 手机 ---------- */
+@media (max-width: 600px) {
+  .md-typeset {
+    font-size: 0.76rem;
+    line-height: 1.95;
+  }
+  .md-typeset h1 {
+    font-size: 1.55rem;
+    margin-bottom: 1em;
+  }
+  .md-typeset h2 {
+    font-size: 1.18rem;
+    margin-top: 2em;
+    padding-left: 0.5em;
+  }
+  .md-typeset h3 {
+    font-size: 1.02rem;
+  }
+  .md-typeset blockquote {
+    padding: 0.75em 0.8em 0.75em 1.2em;
+    margin: 1.1em 0;
+  }
+  .md-typeset__table {
+    margin-left: -0.8rem;
+    margin-right: -0.8rem;
+    border-radius: 0;
+  }
+  .md-typeset table {
+    font-size: 0.86rem;
+    min-width: 520px;
+  }
+  .md-typeset table th,
+  .md-typeset table td {
+    padding: 0.55em 0.65em;
+  }
+  .md-content__inner {
+    padding-bottom: 3rem;
+  }
+  .book-hero {
+    margin: -1.2rem -0.8rem 1.4rem;
+    padding: 2.2rem 1.1rem 1.8rem;
+    border-radius: 0 0 14px 14px;
+  }
+  .book-hero h1 {
+    font-size: 1.7rem;
+  }
+  .book-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem;
+  }
+  .book-stats a {
+    padding: 0.8rem 0.9rem;
+  }
+  .book-stats strong {
+    font-size: 1.1rem;
+  }
+  .book-hero .badges .badge {
+    font-size: 0.66rem;
+    padding: 0.2em 0.55em;
+  }
+  .book-stats span {
+    white-space: normal;
+    font-size: 0.72rem;
+  }
+  .md-typeset .book-meta {
+    gap: 0.6rem;
+    font-size: 0.7rem;
+  }
+  /* 隐藏侧栏目录按钮文字，只保留图标 */
+  .md-header__button[for="__toc"] {
+    margin-left: 0;
+  }
+}
+
+/* ---------- 超小屏 ---------- */
+@media (max-width: 380px) {
+  .md-typeset {
+    font-size: 0.74rem;
+  }
+  .md-typeset h1 {
+    font-size: 1.4rem;
+  }
+  .book-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+  .md-header,
+  .md-tabs,
+  .md-sidebar,
+  .md-footer,
+  .md-top,
+  .book-hero .hero-cta {
+    display: none !important;
+  }
+  .md-typeset {
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+  .md-typeset a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ---------- 动效尊重 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

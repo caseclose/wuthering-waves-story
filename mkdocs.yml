@@ -1,0 +1,159 @@
+site_name: 鸣潮剧情全书
+site_description: 《鸣潮》1.0 → 3.8 全版本剧情整理：主线、伴星任务、危行任务与活动剧情，像一本书一样阅读。
+site_url: https://caseclose.github.io/wuthering-waves-story/
+repo_url: https://github.com/caseclose/wuthering-waves-story
+repo_name: wuthering-waves-story
+edit_uri: edit/main/docs/
+copyright: "剧情版权归库洛游戏所有 · 本站为粉丝整理，仅供学习交流"
+
+docs_dir: docs
+site_dir: site
+
+# 构建钩子：修正原始 HTML 区块里未被转换的 .md 链接
+hooks:
+  - scripts/hooks.py
+
+theme:
+  name: material
+  language: zh
+  font: false
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切换到夜间模式
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到日间模式
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - toc.integrate
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - header.autohide
+    - announce.dismiss
+
+plugins:
+  - search:
+      lang:
+        - zh
+        - en
+      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|(?!\b)(?=[\u4e00-\u9fff])|(?<=[\u4e00-\u9fff])(?!\b)'
+  - minify:
+      minify_html: true
+      minify_js: true
+      minify_css: true
+
+extra_css:
+  - assets/custom.css
+
+extra_javascript:
+  - assets/custom.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/caseclose
+  generator: false
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      permalink_title: 永久链接
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.betterem
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+nav:
+  - 首页: index.md
+  - 序卷:
+    - 导读：世界观与设定: 00-导读-世界观与设定.md
+    - 版本年表: 01-版本年表.md
+  - 第一部 · 瑝珑:
+    - 第一章-瑝珑篇/README.md
+    - 序幕～第六幕 · 今州之战: 第一章-瑝珑篇/序幕至第六幕-今州之战.md
+    - 间章与第七幕 · 乘霄山: 第一章-瑝珑篇/间章与第七幕-乘霄山.md
+    - 第八幕 · 黑海岸: 第一章-瑝珑篇/第八幕-黑海岸.md
+  - 第二部 · 黎那汐塔:
+    - 第二章-黎那汐塔篇/README.md
+    - 序幕～第三幕 · 拉古那: 第二章-黎那汐塔篇/序幕至第三幕-拉古那.md
+    - 第四幕 · 圣者，忤逆者，告死者: 第二章-黎那汐塔篇/第四幕-圣者忤逆者告死者.md
+    - 第五～七幕 · 七丘与弗洛洛: 第二章-黎那汐塔篇/第五至七幕-七丘与弗洛洛.md
+    - 第八～九幕 · 狩原与月亮: 第二章-黎那汐塔篇/第八至九幕-狩原与月亮.md
+    - 第十～十二幕 · 黑潮决战与穗波: 第二章-黎那汐塔篇/第十至十二幕-黑潮决战与穗波.md
+  - 第三部 · 拉海洛:
+    - 第三章-拉海洛篇/README.md
+    - 序幕～第二幕 · 入学与换日: 第三章-拉海洛篇/序幕至第二幕-入学与换日.md
+    - 第三幕 · 远航星 / 幕间 · 日光落处: 第三章-拉海洛篇/第三幕-远航星与日光落处.md
+    - 第四幕与幕间 · 西格莉卡: 第三章-拉海洛篇/第四幕与幕间-西格莉卡.md
+    - 第五幕 · 昨夜群星 与 终章: 第三章-拉海洛篇/第五幕-昨夜群星与终章.md
+  - 第四部 · 梦州:
+    - 第四章-梦州篇/README.md
+    - 第一～二幕与幕间 · 玄方城: 第四章-梦州篇/第一至二幕与幕间-玄方城.md
+    - 第三幕与幕间 · 玄元境: 第四章-梦州篇/第三幕与幕间-玄元境.md
+    - 第四～五幕 · 心月狐与灵魂列车: 第四章-梦州篇/第四至五幕-心月狐与灵魂列车.md
+  - 外传:
+    - 伴星任务/README.md
+    - 伴星 · 瑝珑与黑海岸: 伴星任务/伴星任务-瑝珑与黑海岸.md
+    - 伴星 · 黎那汐塔: 伴星任务/伴星任务-黎那汐塔.md
+    - 危行任务: 危行任务.md
+    - 活动 · 瑝珑时期: 活动剧情/活动剧情-1.x.md
+    - 活动 · 黎那汐塔时期: 活动剧情/活动剧情-2.x.md
+    - 活动 · 拉海洛与梦州时期: 活动剧情/活动剧情-3.x.md
+  - 附录:
+    - 角色索引: 角色索引.md
+    - 术语表: 术语表.md
+    - 完整性核对表: 99-完整性核对表.md
