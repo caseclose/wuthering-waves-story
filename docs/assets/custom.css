@@ -340,6 +340,9 @@ body,
     max-width: 58rem;
     margin-left: auto;
     margin-right: auto;
+    /* 覆盖了主题的 margin: 0 .8rem，这里补回左右留白，保证表格的负外边距不溢出 */
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
   }
 }
 
@@ -450,6 +453,20 @@ body,
   }
   .book-stats {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- 桌面：8 张统计卡片固定 4 列两行，避免 6+2 的参差排布 ---------- */
+@media (min-width: 1024px) {
+  .book-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .book-stats span {
+    /* 列宽有限，允许标题自然换行而不是省略号截断 */
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.45;
   }
 }
 
