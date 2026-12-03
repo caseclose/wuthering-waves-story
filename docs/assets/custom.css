@@ -70,6 +70,38 @@ body,
   color: var(--md-typeset-a-color);
 }
 
+/* ---------- 语义化标题：与 h2/h3/h4 层级解耦，保证单幕页与多幕页格式统一 ---------- */
+/* 「梗概」「详细剧情」：金色小字标签，不带竖条 */
+.md-typeset h2.hd-label,
+.md-typeset h3.hd-label,
+.md-typeset h4.hd-label {
+  margin: 1.5em 0 0.5em;
+  padding-left: 0;
+  border-left: 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--book-gold);
+}
+
+/* 「一、……」小节：正文色粗体，统一大小 */
+.md-typeset h2.hd-sub,
+.md-typeset h3.hd-sub,
+.md-typeset h4.hd-sub {
+  margin: 1.2em 0 0.5em;
+  padding-left: 0;
+  border-left: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+
+/* 「第X幕 · 标题」：统一幕标题的视觉层级 */
+.md-typeset h2.hd-act {
+  font-size: 1.15rem;
+  margin-top: 2em;
+}
+
 .md-typeset p,
 .md-typeset ul,
 .md-typeset ol {
@@ -494,6 +526,22 @@ body,
     gap: 0.55rem;
     font-size: 0.64rem;
     margin-bottom: 1.1rem;
+  }
+  /* 语义化标题在手机端同步缩小 */
+  .md-typeset h2.hd-label,
+  .md-typeset h3.hd-label,
+  .md-typeset h4.hd-label {
+    font-size: 0.74rem;
+    margin-top: 1.3em;
+  }
+  .md-typeset h2.hd-sub,
+  .md-typeset h3.hd-sub,
+  .md-typeset h4.hd-sub {
+    font-size: 0.8rem;
+  }
+  .md-typeset h2.hd-act {
+    font-size: 1.05rem;
+    margin-top: 1.6em;
   }
   /* 隐藏侧栏目录按钮文字，只保留图标 */
   .md-header__button[for="__toc"] {

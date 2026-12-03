@@ -37,6 +37,16 @@
     });
   }
 
+  // 语义化标题：单幕页与多幕页的 h2/h3/h4 层级不同，按标题文字统一样式
+  function normalizeHeadings() {
+    document.querySelectorAll(".md-typeset h2, .md-typeset h3, .md-typeset h4").forEach(function (h) {
+      var t = h.textContent.replace(/¶/g, "").trim();
+      if (/^(梗概|详细剧情)$/.test(t)) h.classList.add("hd-label");
+      else if (/^[一二三四五六七八九十]+、/.test(t)) h.classList.add("hd-sub");
+      else if (/^(序幕|第[一二三四五六七八九十]+幕|幕间|间章|潮汐序曲|外传|奇谭|终章)\s*·/.test(t)) h.classList.add("hd-act");
+    });
+  }
+
   function injectMeta() {
     var article = document.querySelector(".md-content__article, article.md-content__inner");
     if (!article) return;
@@ -53,11 +63,15 @@
     });
     var info = readingTime(clone.textContent || "");
 
-    // 从 URL 推断所属篇章
+    // 从 URL 推断所属篇章（目录是「第X章-XX篇」，显示为「第X部 · XX篇」）
     var path = decodeURIComponent(location.pathname);
     var part = "附录";
-    if (/第[一二三四]部/.test(path)) part = path.match(/第[一二三四]部/)[0];
-    else if (/伴星|危行|活动/.test(path)) part = "外传";
+    var chapter = path.match(/第([一二三四])章-([^/]+)/);
+    if (chapter) part = "第" + chapter[1] + "部 · " + chapter[2];
+    else if (/伴星/.test(path)) part = "外传 · 伴星任务";
+    else if (/危行/.test(path)) part = "外传 · 危行任务";
+    else if (/活动/.test(path)) part = "外传 · 活动剧情";
+    else if (/导读|版本年表/.test(path)) part = "序卷";
 
     var meta = document.createElement("div");
     meta.className = "book-meta";
@@ -81,11 +95,13 @@
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
+      normalizeHeadings();
       wrapTables();
       injectMeta();
       externalLinks();
     });
   } else {
+    normalizeHeadings();
     wrapTables();
     injectMeta();
     externalLinks();
@@ -94,6 +110,7 @@
   // navigation.instant 切页后重新注入
   if (window.document$) {
     window.document$.subscribe(function () {
+      normalizeHeadings();
       wrapTables();
       injectMeta();
       externalLinks();
