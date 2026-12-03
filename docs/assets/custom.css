@@ -369,27 +369,35 @@ body,
   }
 }
 
-/* ---------- 手机 ---------- */
+/* ---------- 手机：紧凑排版，提高单屏信息量 ---------- */
 @media (max-width: 600px) {
   .md-typeset {
-    font-size: 0.76rem;
-    line-height: 1.95;
+    font-size: 0.72rem;
+    line-height: 1.8;
+  }
+  .md-typeset p {
+    margin: 0.5em 0 0.7em;
   }
   .md-typeset h1 {
-    font-size: 1.55rem;
-    margin-bottom: 1em;
+    font-size: 1.28rem;
+    margin-bottom: 0.6em;
   }
   .md-typeset h2 {
-    font-size: 1.18rem;
-    margin-top: 2em;
+    font-size: 1.02rem;
+    margin-top: 1.5em;
+    margin-bottom: 0.6em;
     padding-left: 0.5em;
   }
   .md-typeset h3 {
-    font-size: 1.02rem;
+    font-size: 0.88rem;
+    margin-top: 1.2em;
   }
   .md-typeset blockquote {
-    padding: 0.75em 0.8em 0.75em 1.2em;
-    margin: 1.1em 0;
+    padding: 0.5em 0.7em 0.5em 0.9em;
+    margin: 0.8em 0;
+  }
+  .md-typeset li + li {
+    margin-top: 0.15em;
   }
   .md-typeset__table {
     margin-left: -0.8rem;
@@ -397,45 +405,95 @@ body,
     border-radius: 0;
   }
   .md-typeset table {
-    font-size: 0.86rem;
+    font-size: 0.78rem;
     min-width: 520px;
+  }
+  /* 三列的「幕 / 标题 / 版本」表直接铺满屏幕，不再横向滚动 */
+  .md-typeset table[data-cols="3"] {
+    min-width: 0;
   }
   .md-typeset table th,
   .md-typeset table td {
-    padding: 0.55em 0.65em;
+    padding: 0.45em 0.55em;
   }
   .md-content__inner {
-    padding-bottom: 3rem;
+    padding-bottom: 2rem;
   }
+
+  /* 英雄区：标题一行 + 副标题 + 短描述 + 徽章横滑 + 按钮一行，避免独占首屏 */
   .book-hero {
-    margin: -1.2rem -0.8rem 1.4rem;
-    padding: 2.2rem 1.1rem 1.8rem;
-    border-radius: 0 0 14px 14px;
+    margin: -1.2rem -0.8rem 1rem;
+    padding: 1.3rem 0.95rem 1.15rem;
+    border-radius: 0 0 12px 12px;
   }
   .book-hero h1 {
-    font-size: 1.7rem;
+    font-size: 1.22rem;
+    line-height: 1.35;
+    margin-bottom: 0.35em;
   }
-  .book-stats {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
+  .book-hero h1 span {
+    display: inline-block;
+    margin-top: 0.3em;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
   }
-  .book-stats a {
-    padding: 0.8rem 0.9rem;
+  .book-hero p {
+    font-size: 0.68rem;
+    line-height: 1.75;
+    margin: 0.5em 0 0;
   }
-  .book-stats strong {
-    font-size: 1.1rem;
+  .book-hero .badges {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.35rem;
+    margin: 0.85em -0.95rem 0;
+    padding: 0 0.95rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .book-hero .badges::-webkit-scrollbar {
+    display: none;
   }
   .book-hero .badges .badge {
+    font-size: 0.58rem;
+    padding: 0.2em 0.5em;
+    border-radius: 5px;
+    flex-shrink: 0;
+  }
+  .book-hero .hero-cta {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    margin-top: 0.95em;
+  }
+  .book-hero .hero-cta a {
+    padding: 0.45em 0.7em;
     font-size: 0.66rem;
-    padding: 0.2em 0.55em;
+    white-space: nowrap;
+  }
+
+  /* 统计卡片：更紧凑的两列 */
+  .book-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .book-stats a {
+    padding: 0.55rem 0.65rem;
+    border-radius: 9px;
+  }
+  .book-stats strong {
+    font-size: 0.98rem;
   }
   .book-stats span {
     white-space: normal;
-    font-size: 0.72rem;
+    font-size: 0.66rem;
+    line-height: 1.4;
   }
   .md-typeset .book-meta {
-    gap: 0.6rem;
-    font-size: 0.7rem;
+    gap: 0.55rem;
+    font-size: 0.64rem;
+    margin-bottom: 1.1rem;
   }
   /* 隐藏侧栏目录按钮文字，只保留图标 */
   .md-header__button[for="__toc"] {
@@ -446,10 +504,17 @@ body,
 /* ---------- 超小屏 ---------- */
 @media (max-width: 380px) {
   .md-typeset {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
   }
   .md-typeset h1 {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
+  }
+  .book-hero h1 {
+    font-size: 1.12rem;
+  }
+  .book-hero .hero-cta a {
+    font-size: 0.62rem;
+    padding: 0.45em 0.6em;
   }
   .book-stats {
     grid-template-columns: 1fr 1fr;

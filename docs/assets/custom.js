@@ -24,9 +24,11 @@
   };
 
 
-  // 表格包裹为可横向滚动的容器（移动端体验）
+  // 表格包裹为可横向滚动的容器（移动端体验）；记录列数供 CSS 做紧凑处理
   function wrapTables() {
     document.querySelectorAll(".md-typeset table").forEach(function (table) {
+      var head = table.querySelector("tr");
+      if (head) table.setAttribute("data-cols", head.children.length);
       if (table.parentNode.classList.contains("md-typeset__table")) return;
       var wrap = document.createElement("div");
       wrap.className = "md-typeset__table";
