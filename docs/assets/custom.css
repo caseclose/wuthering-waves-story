@@ -440,9 +440,16 @@ body,
     font-size: 0.78rem;
     min-width: 520px;
   }
-  /* 三列的「幕 / 标题 / 版本」表直接铺满屏幕，不再横向滚动 */
-  .md-typeset table[data-cols="3"] {
-    min-width: 0;
+  /* 按列数处理，纯 CSS、不依赖 JS 标注：
+     1–3 列（如幕一览表）铺满屏幕不横滚；4 列及以上（如版本年表）保留横向滚动。
+     不支持 :has 的浏览器整体回退为统一的横向滚动，不会出现部分表格被裁切。 */
+  @supports (selector(table:has(td))) {
+    .md-typeset table {
+      min-width: 0;
+    }
+    .md-typeset table:has(tr > :is(th, td):nth-child(4)) {
+      min-width: 560px;
+    }
   }
   .md-typeset table th,
   .md-typeset table td {
